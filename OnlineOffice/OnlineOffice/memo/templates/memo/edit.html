@@ -1,0 +1,140 @@
+{% extends "memo/layout.html" %}
+
+{% block body %}
+<style>
+/* Google Keep-inspired Styles for Memo Edit Page */
+body {
+    background-color: #f4f7fa;
+    font-family: 'Roboto', sans-serif;
+}
+
+.memo-edit {
+    max-width: 800px;
+    margin: 40px auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.memo-edit:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.memo-edit h2 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.memo-edit form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.memo-edit label {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.memo-edit input[type="text"],
+.memo-edit textarea,
+.memo-edit input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    transition: border-color 0.2s ease;
+}
+
+.memo-edit input:focus,
+.memo-edit textarea:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+
+.memo-edit button {
+    background-color: #4CAF50;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.memo-edit button:hover {
+    background-color: #45a049;
+}
+
+.memo-edit img {
+    margin-top: 10px;
+    border-radius: 5px;
+    max-width: 200px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.memo-edit a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #555;
+    font-size: 1rem;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+.memo-edit a:hover {
+    color: #4CAF50;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .memo-edit {
+        padding: 20px;
+        margin: 20px;
+    }
+
+    .memo-edit h2 {
+        font-size: 1.8rem;
+    }
+
+    .memo-edit button {
+        font-size: 0.9rem;
+        padding: 8px 15px;
+    }
+
+    .memo-edit input[type="text"],
+    .memo-edit textarea {
+        font-size: 0.9rem;
+    }
+}
+</style>
+
+<div class="memo-edit">
+    <h2>Edit Memo</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="title">Title:</label>
+        <input type="text" id="title" name="title" value="{{ memo.title }}" required>
+        
+        <label for="content">Content:</label>
+        <textarea id="content" name="content" rows="10" required>{{ memo.content|safe }}</textarea>
+        
+        
+        <button type="submit">Save Changes</button>
+    </form>
+    <a href="{% url 'memo_detail' memo.id %}">Cancel</a>
+</div>
+{% endblock %}

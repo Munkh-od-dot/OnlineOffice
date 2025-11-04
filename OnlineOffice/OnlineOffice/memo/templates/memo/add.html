@@ -1,0 +1,145 @@
+{% extends "memo/layout.html" %}
+
+{% block body %}
+<style>
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fa;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+#error-message {
+    color: #ff4d4f;
+    background-color: #ffe6e6;
+    padding: 10px;
+    border: 1px solid #ffcccc;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Form Styling */
+#add-memo-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+}
+
+#add-memo-form input[type="text"],
+#add-memo-form textarea,
+#add-memo-form input[type="file"] {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    transition: border-color 0.3s ease;
+}
+
+#add-memo-form textarea {
+    resize: none;
+    min-height: 100px;
+}
+
+#add-memo-form input[type="file"] {
+    background-color: #f9f9f9;
+}
+
+#add-memo-form input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#add-memo-form input[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+#add-memo-form input[type="text"]:focus,
+#add-memo-form textarea:focus {
+    border-color: #007BFF;
+}
+
+/* Responsive Styles */
+@media screen and (max-width: 768px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    #add-memo-form {
+        padding: 15px;
+        box-shadow: none;
+        max-width: 90%;
+    }
+
+    #add-memo-form input[type="text"],
+    #add-memo-form textarea {
+        padding: 10px;
+    }
+
+    #add-memo-form input[type="submit"] {
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    h1 {
+        font-size: 1.3rem;
+    }
+
+    #add-memo-form {
+        padding: 10px;
+        max-width: 100%;
+    }
+
+    #add-memo-form input[type="text"],
+    #add-memo-form textarea {
+        font-size: 0.9rem;
+    }
+
+    #add-memo-form input[type="submit"] {
+        font-size: 0.8rem;
+    }
+}
+</style>
+
+<h1>Create New Memo</h1>
+
+{% if error %}
+<div id="error-message">{{ error }}</div>
+{% endif %}
+
+<form id="add-memo-form" method="post" enctype="multipart/form-data" action="{% url 'add_memo' %}">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Enter memo title" required>
+    <textarea class="form-control" rows="5" name="content" placeholder="Enter memo content" required></textarea>
+    <input type="submit" value="Add Memo">
+</form>
+
+{% endblock %}
